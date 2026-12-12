@@ -1,8 +1,6 @@
 app-id: com.ktechpit.torrhunt
-base: io.qt.qtwebengine.BaseApp
-base-version: '6.10'
 runtime: org.kde.Platform
-runtime-version: '6.10'
+runtime-version: '6.11'
 sdk: org.kde.Sdk
 command: torrhunt
 finish-args:
@@ -13,46 +11,20 @@ finish-args:
   - --device=dri
   - --env=INSTALL_TYPE=flatpak
 
-cleanup:
-  - /include
-  - /lib/pkgconfig
-  - /lib/cmake
-  - /share/man
-  - /share/doc
-
-cleanup-commands:
-  - /app/cleanup-BaseApp.sh
-
 modules:
   - shared-modules/squashfs-tools/squashfs-tools.json
 
   - name: torrhunt
     buildsystem: simple
     build-commands:
-      - unsquashfs -no-progress SkflXvnUfQ4KFuN0nAos1ykmgwZf0Ujl*.snap
+      - unsquashfs -no-progress *.snap
       - install -Dm755 squashfs-root/usr/bin/torrhunt ${FLATPAK_DEST}/bin/torrhunt
-      - mkdir -p ${FLATPAK_DEST}/share/icons/hicolor/
-      - cp -r squashfs-root/usr/share/icons/hicolor/* ${FLATPAK_DEST}/share/icons/hicolor/
-      - install -Dm644 squashfs-root/usr/share/applications/torrhunt.desktop ${FLATPAK_DEST}/share/applications/com.ktechpit.torrhunt.desktop
-      # cannot modify upstream icon path ATM.
+      - mkdir -p ${FLATPAK_DEST}/share
+      - cp -r squashfs-root/usr/share/icons ${FLATPAK_DEST}/share/
+      - install -Dm644 squashfs-root/usr/share/applications/com.ktechpit.torrhunt.desktop ${FLATPAK_DEST}/share/applications/com.ktechpit.torrhunt.desktop
       - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/com.ktechpit.torrhunt.desktop
       - install -Dm644 squashfs-root/usr/share/metainfo/com.ktechpit.torrhunt.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.ktechpit.torrhunt.metainfo.xml
     sources:
-        # =========================
-        # x86_64 (amd64) – stable
-        # =========================
-        - type: file
-          url: https://api.snapcraft.io/api/v1/snaps/download/SkflXvnUfQ4KFuN0nAos1ykmgwZf0Ujl_34.snap
-          sha256: 3fbd013c84d4f9a24cf336225230b39ffcd12b5923165f4ebb66e2a9dafdb118
-          only-arches:
-            - x86_64
-
-        # =========================
-        # arm64 (aarch64) – stable
-        # =========================
-        - type: file
-          url: https://api.snapcraft.io/api/v1/snaps/download/SkflXvnUfQ4KFuN0nAos1ykmgwZf0Ujl_35.snap
-          sha256: dc5271a0e1521c06fb61b9d74dff3efd242ea1524ca1fd3536ce4ce019a18b23
-          only-arches:
-            - aarch64
-
+      - type: file
+        url: https://api.snapcraft.io/api/v1/snaps/download/SkflXvnUfQ4KFuN0nAos1ykmgwZf0Ujl_37.snap
+        sha256: '79055be6e9458de8a4eacaff47e387951f3053a460c52248f0a52578e5d06286'
